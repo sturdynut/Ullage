@@ -1,0 +1,45 @@
+{
+  "id": "lean-ctx",
+  "name": "lean-ctx",
+  "kind": "outputFilter",
+  "shrinks": "file reads and shell output through compression before the model sees them",
+  "about": "Rust binary and MCP server that sits between the coding agent and the codebase, compressing file reads and shell output with claimed savings up to 99% on cached reads and 60-95% typical use.",
+  "detect": {
+    "bash": ["^lean-ctx$"],
+    "mcpServer": ["^lean-ctx$"]
+  },
+  "install": {
+    "binary": "lean-ctx",
+    "package": "lean-ctx",
+    "packages": [
+      {
+        "manager": "cargo",
+        "command": "cargo install lean-ctx"
+      },
+      {
+        "manager": "brew",
+        "command": "brew install lean-ctx"
+      }
+    ],
+    "setup": [
+      {
+        "command": "lean-ctx init --agent claude-code",
+        "purpose": "Register lean-ctx with Claude Code",
+        "needs": "lean-ctx"
+      }
+    ],
+    "teardown": [
+      {
+        "command": "lean-ctx init --agent claude-code --uninstall",
+        "purpose": "Remove lean-ctx from Claude Code",
+        "needs": "lean-ctx",
+        "when": "binary"
+      }
+    ]
+  },
+  "harnesses": ["Claude Code", "Cursor", "Copilot CLI"],
+  "sources": [
+    "https://github.com/yvgude/lean-ctx",
+    "https://github.com/yvgude/lean-ctx/releases"
+  ]
+}

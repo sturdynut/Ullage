@@ -1,0 +1,38 @@
+{
+  "id": "context-mode",
+  "name": "context-mode",
+  "kind": "onDemand",
+  "shrinks": "tool output by keeping raw results in a sandbox outside the context window",
+  "about": "MCP server that isolates raw tool output in a sandbox so the model only sees processed results, cutting context waste by up to 98% according to benchmarks.",
+  "detect": {
+    "mcpServer": ["^context-mode$"]
+  },
+  "install": {
+    "package": "context-mode",
+    "packages": [
+      {
+        "manager": "npm",
+        "command": "npm install -g context-mode"
+      }
+    ],
+    "setup": [
+      {
+        "command": "claude mcp add --scope user context-mode -- context-mode serve",
+        "purpose": "Register context-mode MCP server with Claude Code",
+        "needs": "claude"
+      }
+    ],
+    "teardown": [
+      {
+        "command": "claude mcp remove --scope user context-mode",
+        "purpose": "Unregister context-mode from Claude Code",
+        "needs": "claude"
+      }
+    ]
+  },
+  "harnesses": ["Claude Code"],
+  "sources": [
+    "https://github.com/mksglu/context-mode",
+    "https://github.com/mksglu/context-mode/releases"
+  ]
+}

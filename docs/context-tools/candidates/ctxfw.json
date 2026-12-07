@@ -1,0 +1,38 @@
+{
+  "id": "ctxfw",
+  "name": "ctxfw",
+  "kind": "onDemand",
+  "shrinks": "MCP tool definitions and outputs through intelligent gateway compression",
+  "about": "MCP context firewall that wraps MCP servers and intelligently compresses tool schemas and outputs, collapsing 50+ tools into 4 meta-tools, with claimed 60-95% output reduction.",
+  "detect": {
+    "mcpServer": ["^ctxfw$"]
+  },
+  "install": {
+    "package": "ctxfw",
+    "packages": [
+      {
+        "manager": "npm",
+        "command": "npm install -g ctxfw"
+      }
+    ],
+    "setup": [
+      {
+        "command": "claude mcp add --scope user ctxfw -- ctxfw serve",
+        "purpose": "Register ctxfw MCP gateway with Claude Code",
+        "needs": "claude"
+      }
+    ],
+    "teardown": [
+      {
+        "command": "claude mcp remove --scope user ctxfw",
+        "purpose": "Unregister ctxfw from Claude Code",
+        "needs": "claude"
+      }
+    ]
+  },
+  "harnesses": ["Claude Code", "Cursor", "OpenCode", "Codex CLI", "Copilot CLI"],
+  "sources": [
+    "https://github.com/heuristicolab/ctxfw",
+    "https://github.com/heuristicolab/ctxfw/releases"
+  ]
+}
