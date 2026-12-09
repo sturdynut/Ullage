@@ -217,7 +217,10 @@ final class ServiceControlsTests: XCTestCase {
             controller.statusItem.button?.performClick(nil)
             // How long the popover takes to show varies by macOS version and
             // load; wait for the state rather than for a fixed time.
-            try await waitUntil { controller.popover.isShown && controller.popover.contentSize.height > 0 }
+            try await waitUntil {
+                controller.popover.isShown && controller.popover.contentSize.height > 0
+                    && abs(controller.popover.contentSize.width - 360) <= 1
+            }
             XCTAssertTrue(controller.popover.isShown)
             XCTAssertGreaterThan(controller.popover.contentSize.height, 0)
             XCTAssertEqual(controller.popover.contentSize.width, 360, accuracy: 1)

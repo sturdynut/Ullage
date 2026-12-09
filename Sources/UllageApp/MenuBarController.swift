@@ -72,6 +72,13 @@ final class MenuBarController: NSObject {
         if popover.isShown {
             popover.performClose(nil)
         } else {
+            // Size from the content before showing, so the popover never opens
+            // at NSPopover's default width and then jumps to the content's.
+            if let view = popover.contentViewController?.view {
+                view.layoutSubtreeIfNeeded()
+                let size = view.fittingSize
+                if size.width > 0, size.height > 0 { popover.contentSize = size }
+            }
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             popover.contentViewController?.view.window?.makeKey()
         }
