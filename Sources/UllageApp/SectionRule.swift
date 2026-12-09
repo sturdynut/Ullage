@@ -86,51 +86,82 @@ extension SectionRule {
     }
 }
 
-/// A popover section as one row: the rule (its name, a chevron) over its one
-/// line of figures. The whole row opens the section's page in the main window.
-struct SectionLink<Summary: View, Trailing: View>: View {
+/// A popover section: the rule (its name, a chevron) over its one line of
+/// figures. Clicking the rule or the line expands the section in place;
+/// the ↗ at the end of the rule opens the section's page in the main window.
+struct PopoverSection<Summary: View, Detail: View, Trailing: View>: View {
     let title: String
     var scope: String?
     var shares: [RuleShare]?
+    @Binding var isExpanded: Bool
     let open: () -> Void
     @ViewBuilder var trailing: () -> Trailing
     @ViewBuilder var summary: () -> Summary
+    @ViewBuilder var detail: () -> Detail
 
-    init(_ title: String, scope: String? = nil, shares: [RuleShare]? = nil, open: @escaping () -> Void,
-         @ViewBuilder trailing: @escaping () -> Trailing, @ViewBuilder summary: @escaping () -> Summary) {
+    init(_ title: String, scope: String? = nil, shares: [RuleShare]? = nil, isExpanded: Binding<Bool>,
+         open: @escaping () -> Void,
+         @ViewBuilder trailing: @escaping () -> Trailing,
+         @ViewBuilder summary: @escaping () -> Summary,
+         @ViewBuilder detail: @escaping () -> Detail) {
         self.title = title
         self.scope = scope
         self.shares = shares
+        self._isExpanded = isExpanded
         self.open = open
         self.trailing = trailing
         self.summary = summary
+        self.detail = detail
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 6) {
-            Button(action: open) {
-                VStack(alignment: .leading, spacing: 6) {
-                    SectionRule(title: title, scope: scope, shares: shares) {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Button(action: toggle) {
+                    SectionRule(title: title, scope: scope, shares: isExpanded ? nil : shares) {
                         Image(systemName: "chevron.right")
                             .font(.system(size: 9, weight: .semibold))
                             .foregroundStyle(.tertiary)
+                            .rotationEffect(.degrees(isExpanded ? 90 : 0))
                     }
-                    summary()
+                    .contentShape(Rectangle())
                 }
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .help(isExpanded ? "Collapse \(title)" : "Expand \(title)")
+                // Outside the toggle, so a control here gets its own clicks.
+                trailing().fixedSize()
+                Button(action: open) {
+                    Image(systemName: "arrow.up.right")
+                        .font(.system(size: 9, weight: .semibold))
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.tertiary)
+                .help("Open \(title) in the Ullage window")
             }
-            .buttonStyle(.plain)
-            .help("Open \(title) in the Ullage window")
-            // Outside the row's button, so a control here gets its own clicks.
-            trailing().fixedSize()
+            if isExpanded {
+                detail()
+            } else {
+                Button(action: toggle) {
+                    summary().contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help("Expand \(title)")
+            }
         }
+    }
+
+    private func toggle() {
+        withAnimation(.easeInOut(duration: 0.15)) { isExpanded.toggle() }
     }
 }
 
-extension SectionLink where Trailing == EmptyView {
-    init(_ title: String, scope: String? = nil, shares: [RuleShare]? = nil, open: @escaping () -> Void,
-         @ViewBuilder summary: @escaping () -> Summary) {
-        self.init(title, scope: scope, shares: shares, open: open, trailing: { EmptyView() }, summary: summary)
+extension PopoverSection where Trailing == EmptyView {
+    init(_ title: String, scope: String? = nil, shares: [RuleShare]? = nil, isExpanded: Binding<Bool>,
+         open: @escaping () -> Void,
+         @ViewBuilder summary: @escaping () -> Summary,
+         @ViewBuilder detail: @escaping () -> Detail) {
+        self.init(title, scope: scope, shares: shares, isExpanded: isExpanded, open: open,
+                  trailing: { EmptyView() }, summary: summary, detail: detail)
     }
 }
 
