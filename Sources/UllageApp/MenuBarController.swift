@@ -85,7 +85,15 @@ final class MenuBarController: NSObject {
         if windows[id] == nil {
             let window: NSWindow
             if id == MainWindow.id {
-                window = NSWindow(contentViewController: NSHostingController(rootView: MainWindow(model: model)))
+                // A plain NSWindow has no toolbar of its own, so SwiftUI's
+                // .toolbar and the split view's sidebar drew over the title
+                // bar and the traffic lights. Bridging hands the toolbar and
+                // title to the window, as a SwiftUI Window scene would.
+                let host = NSHostingController(rootView: MainWindow(model: model))
+                host.sceneBridgingOptions = [.toolbars, .title]
+                window = NSWindow(contentViewController: host)
+                window.styleMask.insert(.fullSizeContentView)
+                window.toolbarStyle = .unified
                 window.setContentSize(NSSize(width: 1180, height: 760))
                 window.title = "Ullage"
             } else {
