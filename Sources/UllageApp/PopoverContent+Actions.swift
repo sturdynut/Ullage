@@ -13,11 +13,11 @@ extension PopoverContent {
             if model.planLimits.isEmpty {
                 SectionRule("Plan limits")
             } else {
-                PopoverSection("Plan limits", isExpanded: $planLimitsExpanded, open: { open(.limits) }) {
+                PopoverSection("Plan limits", isExpanded: $planLimitsExpanded, open: { open(.limits) }, summary: {
                     ReadoutLine(PlanLimitFormatter.summary(model.planLimits))
-                } detail: {
+                }, detail: {
                     PlanLimitsView(limits: model.planLimits, usage: model.planLimitUsage, expanded: true)
-                }
+                })
             }
             if let error = model.claudeLimitsError {
                 Text("Claude: " + error)

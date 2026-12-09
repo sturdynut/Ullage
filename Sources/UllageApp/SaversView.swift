@@ -49,38 +49,7 @@ struct SaversView: View {
 
     private func rowView(_ row: SaverPanel.Row) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                control(for: row)
-                    .frame(width: Self.controlWidth, alignment: .leading)
-                Text(row.saver.displayName)
-                    .font(.callout.weight(.semibold))
-                Spacer(minLength: 8)
-                Text(row.metric)
-                    .font(.callout.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(row.metricTone == .warning ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
-                if !row.metricCaption.isEmpty {
-                    Text(row.metricCaption)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                if row.isInstalled {
-                    Menu {
-                        if row.switchState == .notInstalled {
-                            Button("Set up \(row.saver.displayName)…") { onPlan(row.saver, .install) }
-                        }
-                        Button("Uninstall \(row.saver.displayName)…") { onPlan(row.saver, .uninstall) }
-                    } label: {
-                        Image(systemName: "ellipsis")
-                            .font(.system(size: 10, weight: .semibold))
-                    }
-                    .menuStyle(.borderlessButton)
-                    .menuIndicator(.hidden)
-                    .fixedSize()
-                    .foregroundStyle(.tertiary)
-                    .help("Set up or uninstall \(row.saver.displayName) with its own commands")
-                }
-            }
+            rowHeader(row)
             Group {
                 if let pending = row.pending {
                     HStack(spacing: 6) {
@@ -110,6 +79,41 @@ struct SaversView: View {
         .help(row.saver.savingSource)
     }
 
+    private func rowHeader(_ row: SaverPanel.Row) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            control(for: row)
+                .frame(width: Self.controlWidth, alignment: .leading)
+            Text(row.saver.displayName)
+                .font(.callout.weight(.semibold))
+            Spacer(minLength: 8)
+            Text(row.metric)
+                .font(.callout.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(row.metricTone == .warning ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
+            if !row.metricCaption.isEmpty {
+                Text(row.metricCaption)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if row.isInstalled {
+                Menu {
+                    if row.switchState == .notInstalled {
+                        Button("Set up \(row.saver.displayName)…") { onPlan(row.saver, .install) }
+                    }
+                    Button("Uninstall \(row.saver.displayName)…") { onPlan(row.saver, .uninstall) }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.system(size: 10, weight: .semibold))
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .foregroundStyle(.tertiary)
+                .help("Set up or uninstall \(row.saver.displayName) with its own commands")
+            }
+        }
+    }
+
     /// A switch when there is something to switch; otherwise the action that
     /// would make one appear — never a dead, greyed-out switch.
     @ViewBuilder
@@ -122,7 +126,8 @@ struct SaversView: View {
                 .toggleStyle(.switch)
                 .controlSize(.mini)
                 .labelsHidden()
-                .help("Switch \(row.saver.displayName) \(row.switchState == .on ? "off" : "on") in Claude Code's user config. \(SaverPanel.nextSessionNote.capitalizedFirst).")
+                .help("Switch \(row.saver.displayName) \(row.switchState == .on ? "off" : "on") "
+                      + "in Claude Code's user config. \(SaverPanel.nextSessionNote.capitalizedFirst).")
                 .accessibilityLabel("\(row.saver.displayName) enabled")
         } else {
             Button(row.isInstalled ? "Set up" : "Install") { onPlan(row.saver, .install) }
@@ -153,7 +158,6 @@ struct SaversView: View {
         }
     }
 }
-
 
 /// The exact commands, shown before anything runs. Returns true to go ahead.
 enum InstallConfirmation {
