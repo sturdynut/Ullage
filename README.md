@@ -69,7 +69,8 @@ claude-mem.
     [Cache rebuilds](#cache-rebuilds)).
 
   Below it, each section is **one row of its key figures**; clicking a row
-  opens that section's page in the main window. **Open Ullage** opens the
+  expands it in place to the full detail, and its **↗** opens that section's
+  page in the main window. **Open Ullage** opens the
   window on its Overview, and **Explain**, at the bottom right, opens one sheet
   with a section for the chart and for each part of the popover: the questions
   you might have, each answered with what it is, why it matters and what to do.

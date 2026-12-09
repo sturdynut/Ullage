@@ -10,6 +10,11 @@ struct PopoverContent: View {
     /// exactly as tall as its content until the screen runs out.
     @State private var sectionsHeight: CGFloat = 0
     @State private var headerHeight: CGFloat = 0
+    @AppStorage("compositionExpanded") private var compositionExpanded = false
+    @AppStorage("detailsExpanded") private var detailsExpanded = false
+    @AppStorage("agentsExpanded") private var agentsExpanded = false
+    @AppStorage("saversExpanded") private var saversExpanded = false
+    @AppStorage("planLimitsExpanded") var planLimitsExpanded = false
 
     var body: some View {
         // A popover taller than the screen is clipped at the top,
@@ -50,9 +55,8 @@ struct PopoverContent: View {
         return max(200, screen - headerHeight - 14 * 2 - 8 - 24)
     }
 
-    /// Each section is one row: its name, its one line of figures, and a
-    /// chevron. The row opens that section's page in the main window; the
-    /// popover itself stays a glance.
+    /// Each section is its name and one line of figures, expanding in place
+    /// to the full detail; its ↗, and Open Ullage below, open the main window.
     @ViewBuilder
     private var sections: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -62,26 +66,58 @@ struct PopoverContent: View {
                 Text("Monitoring stopped").font(.caption).foregroundStyle(.orange)
             }
             if let composition = model.composition {
-                SectionLink("Context", scope: scopeName,
-                            shares: composition.segments.map {
-                                RuleShare(color: CompositionView.color(for: $0.name), weight: Double($0.tokens))
-                            },
-                            open: { open(.composition) }) {
+                PopoverSection("Context", scope: scopeName,
+                               shares: composition.segments.map {
+                                   RuleShare(color: CompositionView.color(for: $0.name), weight: Double($0.tokens))
+                               },
+                               isExpanded: $compositionExpanded,
+                               open: { open(.composition) }) {
                     ReadoutLine(items: zip(composition.summary, composition.segments).map {
                         ReadoutLine.Item(readout: $0, dot: CompositionView.color(for: $1.name))
                     })
+                } detail: {
+                    CompositionView(composition: composition, expanded: true, showsTitle: false,
+                                    onOpen: { open(.composition) })
                 }
             }
             if model.state.status != .empty {
-                SectionLink("Session information", scope: scopeName, open: { open(.session) }) { statsSummary }
+                PopoverSection("Session information", scope: scopeName, isExpanded: $detailsExpanded,
+                               open: { open(.session) }) {
+                    statsSummary
+                } detail: {
+                    stats
+                }
             }
             if let tree = model.agents, !tree.isEmpty {
-                SectionLink("Agents", open: { open(.agents) }, trailing: { agentsTrailing }) {
+                // A selected agent keeps the tree open: collapsing it would
+                // hide the only control that says which window you are in.
+                PopoverSection("Agents",
+                               isExpanded: Binding(get: { agentsExpanded || model.focusedAgent != nil },
+                                                   set: { agentsExpanded = $0 }),
+                               open: { open(.agents) }, trailing: { agentsTrailing }) {
                     ReadoutLine(tree.summary)
+                } detail: {
+                    AgentTreeView(
+                        tree: tree,
+                        mainThreadDetail: mainThreadDetail,
+                        mainThreadOccupancy: model.state.occupancy,
+                        focus: model.focus,
+                        onSelect: { model.focus(on: $0) }
+                    )
                 }
             }
             if !model.savers.isEmpty {
-                SectionLink("Context tools", open: { open(.savers) }) { ReadoutLine(model.savers.summary) }
+                PopoverSection("Context tools", isExpanded: $saversExpanded, open: { open(.savers) }) {
+                    ReadoutLine(model.savers.summary)
+                } detail: {
+                    SaversView(panel: model.savers, expanded: true,
+                               onSwitch: { model.setSaver($0, on: $1) },
+                               onUndo: { model.undoSaver($0) },
+                               onPlan: { saver, action in
+                                   let plan = model.installPlan(saver, action)
+                                   if InstallConfirmation.confirm(plan) { model.run(plan) }
+                               })
+                }
             }
             // Last: the account's allowance, not this session's window — the
             // sections above all describe the session.
@@ -388,6 +424,22 @@ extension PopoverContent {
 
     /// The collapsed Details: the same figures as `stats`, on one line.
     private var statsSummary: some View { ReadoutLine(statsReadouts) }
+
+    private var stats: some View {
+        Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 3) {
+            ForEach(SessionInfo.rows(figures, history: model.history), id: \.label) { item in
+                GridRow {
+                    Text(item.label).foregroundStyle(.secondary)
+                    Text(item.value)
+                        .monospacedDigit()
+                        .textSelection(.enabled)
+                        .gridColumnAlignment(.trailing)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+            }
+        }
+        .font(.callout)
+    }
 
     private var statsReadouts: [Readout] { SessionInfo.summary(figures, history: model.history) }
 
