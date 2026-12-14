@@ -1,0 +1,16 @@
+{
+  "id": "token-crunch",
+  "name": "token-crunch",
+  "kind": "outputFilter",
+  "shrinks": "tool output by deduplication and automatic context compaction",
+  "about": "Hook-based tool that deduplicates repeated tool outputs across calls and injects compaction nudges when context approaches window limits.",
+  "detect": {
+    "hookCommand": ["token-crunch"],
+    "bash": ["^token-crunch$"]
+  },
+  "harnesses": ["Claude Code"],
+  "sources": [
+    "https://github.com/micaelmalta/token-crunch",
+    "https://github.com/micaelmalta/token-crunch/blob/main/README.md"
+  ]
+}

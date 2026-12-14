@@ -1,0 +1,14 @@
+{
+  "id": "mcp-token-savers",
+  "name": "mcp-token-savers",
+  "shrinks": "MCP server schemas and responses through a curated collection of compression MCPs",
+  "about": "Curated collection of token-saving MCP servers with integrated benchmarking; validates against Humanswith.ai benchmark suite.",
+  "detect": {
+    "mcpServer": ["^mcp-token-savers$", "^token-saver"]
+  },
+  "harnesses": ["Claude Code", "OpenAI Codex CLI", "Cursor", "Windsurf"],
+  "sources": [
+    "https://github.com/g-shevchenko/mcp-token-savers",
+    "https://github.com/g-shevchenko/mcp-token-savers/blob/main/README.md"
+  ]
+}

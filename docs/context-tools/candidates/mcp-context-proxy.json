@@ -1,0 +1,15 @@
+{
+  "id": "mcp-context-proxy",
+  "name": "mcp-context-proxy",
+  "kind": "onDemand",
+  "shrinks": "MCP server schemas through lazy loading and compression",
+  "about": "MCP proxy middleware that compresses tool schemas and responses; schemas are lazily loaded and compressed on demand.",
+  "detect": {
+    "mcpServer": ["^mcp-context-proxy$", "^context-proxy"]
+  },
+  "harnesses": ["Claude Code"],
+  "sources": [
+    "https://github.com/kira-autonoma/mcp-context-proxy",
+    "https://github.com/kira-autonoma/mcp-context-proxy/blob/main/README.md"
+  ]
+}
