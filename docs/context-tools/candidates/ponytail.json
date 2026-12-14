@@ -1,0 +1,42 @@
+{
+  "id": "ponytail",
+  "name": "Ponytail",
+  "kind": "replyStyle",
+  "shrinks": "model replies and generated code, using decision-ladder guidance",
+  "about": "Claude Code plugin that injects a decision-ladder forcing agents to use platform features and stdlib first, reducing code output and token use.",
+  "detect": {
+    "plugin": ["^ponytail@"],
+    "skill": ["^ponytail($|[:-])"]
+  },
+  "install": {
+    "setup": [
+      {
+        "command": "claude plugin marketplace add DietrichGebert/ponytail",
+        "purpose": "Add Ponytail's marketplace",
+        "needs": "claude"
+      },
+      {
+        "command": "claude plugin install ponytail@DietrichGebert",
+        "purpose": "Install the Ponytail plugin",
+        "needs": "claude"
+      }
+    ],
+    "teardown": [
+      {
+        "command": "claude plugin uninstall ponytail@DietrichGebert",
+        "purpose": "Uninstall the Ponytail plugin",
+        "needs": "claude"
+      },
+      {
+        "command": "claude plugin marketplace remove ponytail",
+        "purpose": "Remove Ponytail's marketplace",
+        "needs": "claude"
+      }
+    ]
+  },
+  "harnesses": ["Claude Code"],
+  "sources": [
+    "https://github.com/DietrichGebert/ponytail/releases/tag/v5.4.0",
+    "https://github.com/DietrichGebert/ponytail"
+  ]
+}

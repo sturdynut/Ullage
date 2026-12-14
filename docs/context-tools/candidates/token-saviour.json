@@ -1,0 +1,14 @@
+{
+  "id": "token-saviour",
+  "name": "token-saviour",
+  "shrinks": "code reads (Serena), shell output (rtk), prose replies (caveman), and generated code (Ponytail)",
+  "about": "Agent skill bundling Serena, rtk, caveman, and Ponytail for coordinated context reduction across multiple domains.",
+  "detect": {
+    "skill": ["^token-saviour($|[:-])", "^token-saviour"]
+  },
+  "harnesses": ["Claude Code", "OpenAI Codex CLI"],
+  "sources": [
+    "https://github.com/vagkaratzas/token-saviour",
+    "https://github.com/vagkaratzas/token-saviour/blob/main/README.md"
+  ]
+}

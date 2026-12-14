@@ -1,0 +1,15 @@
+{
+  "id": "tzero-algorithm",
+  "name": "TZeroAlgorithm",
+  "kind": "codeSearch",
+  "shrinks": "file reads through deterministic AST compression and symbol lookup",
+  "about": "Deterministic AST Context Compressor and MCP server for semantic code search with zero information leakage through reversible compression.",
+  "detect": {
+    "mcpServer": ["^tzero", "^TZero", "^context-compressor"]
+  },
+  "harnesses": ["Claude Code", "Cursor"],
+  "sources": [
+    "https://github.com/toprakahmetaydogmus/TZeroAlgorithm",
+    "https://github.com/toprakahmetaydogmus/TZeroAlgorithm/blob/main/README.md"
+  ]
+}
