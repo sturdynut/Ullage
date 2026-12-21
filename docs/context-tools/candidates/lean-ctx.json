@@ -1,0 +1,37 @@
+{
+  "id": "lean-ctx",
+  "name": "lean-ctx",
+  "kind": "onDemand",
+  "shrinks": "context window tokens across multiple LLM coding agents",
+  "about": "Rust-based Hybrid Context Optimizer with Token Dense Dialect (TDD) that compresses context via token-aware chunking and dense representation.",
+  "detect": {
+    "bash": ["^lean-ctx$"],
+    "hookCommand": ["lean-ctx"]
+  },
+  "install": {
+    "binary": "lean-ctx",
+    "package": "lean-ctx",
+    "packages": [
+      {
+        "manager": "cargo",
+        "command": "cargo install lean-ctx"
+      },
+      {
+        "manager": "brew",
+        "command": "brew install lean-ctx"
+      }
+    ],
+    "setup": [
+      {
+        "command": "lean-ctx claude-code-hook",
+        "purpose": "Install Claude Code hook integration",
+        "needs": "lean-ctx"
+      }
+    ]
+  },
+  "harnesses": ["Claude Code"],
+  "sources": [
+    "https://github.com/yvgude/lean-ctx",
+    "https://crates.io/crates/lean-ctx"
+  ]
+}

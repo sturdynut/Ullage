@@ -1,0 +1,37 @@
+{
+  "id": "ctxfw",
+  "name": "ctxfw",
+  "kind": "onDemand",
+  "shrinks": "MCP server output and schemas through compression gateway",
+  "about": "Open-core context firewall and Model Context Protocol gatekeeper that wraps MCP servers to compress schemas and outputs before the model sees them.",
+  "detect": {
+    "mcpServer": ["^ctxfw$"]
+  },
+  "install": {
+    "package": "ctxfw",
+    "packages": [
+      {
+        "manager": "pip",
+        "command": "pip install ctxfw"
+      }
+    ],
+    "setup": [
+      {
+        "command": "claude mcp add --scope user ctxfw -- ctxfw mcp",
+        "purpose": "Register ctxfw MCP server with Claude Code",
+        "needs": "claude"
+      }
+    ],
+    "teardown": [
+      {
+        "command": "claude mcp remove --scope user ctxfw",
+        "purpose": "Unregister ctxfw from Claude Code",
+        "needs": "claude"
+      }
+    ]
+  },
+  "harnesses": ["Claude Code", "Cursor"],
+  "sources": [
+    "https://github.com/heuristicolab/ctxfw"
+  ]
+}

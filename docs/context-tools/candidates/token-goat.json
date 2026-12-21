@@ -1,0 +1,24 @@
+{
+  "id": "token-goat",
+  "name": "token-goat",
+  "kind": "outputFilter",
+  "shrinks": "AI agent context window consumption via intelligent output filtering",
+  "about": "Python-based token optimizer that cuts token costs on long Claude Code sessions through selective output filtering.",
+  "detect": {
+    "hookCommand": ["token-goat"],
+    "bash": ["^token-goat$"]
+  },
+  "install": {
+    "package": "token-goat",
+    "packages": [
+      {
+        "manager": "pip",
+        "command": "pip install token-goat"
+      }
+    ]
+  },
+  "harnesses": ["Claude Code", "OpenAI Codex CLI", "OpenCode"],
+  "sources": [
+    "https://pypi.org/project/token-goat/"
+  ]
+}
