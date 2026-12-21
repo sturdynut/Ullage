@@ -1,0 +1,33 @@
+{
+  "id": "sigmap",
+  "name": "sigmap",
+  "kind": "codeSearch",
+  "shrinks": "whole-file reads with on-demand code signature lookup",
+  "about": "MCP server that provides IDE-like code navigation and semantic search over code signatures, reducing the need for full-file reads.",
+  "detect": {
+    "mcpServer": ["^sigmap$"]
+  },
+  "install": {
+    "binary": "sigmap",
+    "setup": [
+      {
+        "command": "sigmap --setup",
+        "purpose": "Auto-configure sigmap MCP with Claude Code",
+        "needs": "sigmap"
+      }
+    ],
+    "teardown": [
+      {
+        "command": "sigmap mcp uninstall claude",
+        "purpose": "Unregister sigmap from Claude Code",
+        "needs": "sigmap",
+        "when": "binary"
+      }
+    ]
+  },
+  "harnesses": ["Claude Code"],
+  "sources": [
+    "https://github.com/manojmallick/sigmap",
+    "https://www.typingmind.com/mcp/sigmap"
+  ]
+}
