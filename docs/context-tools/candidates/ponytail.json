@@ -1,0 +1,44 @@
+{
+  "id": "ponytail",
+  "name": "ponytail",
+  "kind": "replyStyle",
+  "shrinks": "the model's code replies by pushing toward minimal, lean implementations",
+  "about": "Prompting framework that encourages AI coding agents to generate shorter, more efficient code with inline documentation instead of verbose implementations.",
+  "detect": {
+    "plugin": ["^ponytail@"],
+    "skill": ["^ponytail($|[:-])"],
+    "mcpServer": ["^ponytail"]
+  },
+  "install": {
+    "setup": [
+      {
+        "command": "claude plugin marketplace add DietrichGebert/ponytail",
+        "purpose": "Add ponytail's marketplace",
+        "needs": "claude"
+      },
+      {
+        "command": "claude plugin install ponytail@ponytail",
+        "purpose": "Install the ponytail plugin",
+        "needs": "claude"
+      }
+    ],
+    "teardown": [
+      {
+        "command": "claude plugin uninstall ponytail@ponytail",
+        "purpose": "Uninstall the ponytail plugin",
+        "needs": "claude"
+      },
+      {
+        "command": "claude plugin marketplace remove ponytail",
+        "purpose": "Remove ponytail's marketplace",
+        "needs": "claude"
+      }
+    ],
+    "notes": ["Restart Claude Code after installing to pick up the new skill."]
+  },
+  "harnesses": ["Claude Code", "Codex", "OpenCode", "Copilot CLI", "Gemini CLI"],
+  "sources": [
+    "https://github.com/DietrichGebert/ponytail",
+    "https://ai-tldr.dev/releases/dietrichgebert-ponytail-5-4-0/"
+  ]
+}
