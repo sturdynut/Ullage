@@ -1,0 +1,47 @@
+{
+  "id": "token-savior",
+  "name": "token-savior",
+  "kind": "codeSearch",
+  "shrinks": "file reads through structural code navigation and persistent memory across sessions",
+  "about": "MCP server combining structural codebase navigation, persistent cross-session memory, and tool optimization for token-efficient code exploration.",
+  "detect": {
+    "mcpServer": ["^token-savior"]
+  },
+  "install": {
+    "package": "token-savior-recall",
+    "packages": [
+      {
+        "manager": "uv",
+        "command": "uv tool install --python 3.13 token-savior-recall"
+      },
+      {
+        "manager": "pip",
+        "command": "pip install token-savior-recall"
+      }
+    ],
+    "setup": [
+      {
+        "command": "claude mcp add --scope user token-savior -- token-savior",
+        "purpose": "Register token-savior's MCP server with Claude Code",
+        "needs": "claude"
+      }
+    ],
+    "teardown": [
+      {
+        "command": "claude mcp remove --scope user token-savior",
+        "purpose": "Unregister token-savior from Claude Code",
+        "needs": "claude"
+      }
+    ],
+    "notes": [
+      "Project's benchmark was withdrawn on 2026-08-10; treat claimed savings with caution.",
+      "Requires environment variables such as TOKEN_SAVIOR_CLIENT and TOKEN_SAVIOR_PROFILE for configuration."
+    ]
+  },
+  "harnesses": ["Claude Code"],
+  "sources": [
+    "https://github.com/Mibayy/token-savior",
+    "https://pypi.org/project/token-savior-recall/",
+    "https://dev.to/_cbd692d476c5faf3b61bcf/token-saviors-5-hidden-uses-the-mcp-server-that-cuts-your-ai-coding-costs-by-80-47kp"
+  ]
+}
